@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Page from "./Page.jsx";
 import { useAuth } from "../AuthProvider.jsx";
+import { Link } from "react-router";
 
 export default function MessagesPage() {
   return (
@@ -43,6 +44,7 @@ function MessagesContent() {
 
   return (
     <>
+      <Link to="/messages">Go back to messages</Link>
       <h2 className="messages-heading">Messages</h2>
       {messageElements}
     </>
@@ -50,12 +52,26 @@ function MessagesContent() {
 }
 
 function MessageContainer({ message, userId }) {
+  const sender = message.sender.id === userId;
+  const otherId = sender ? message.receiver.id : message.sender.id;
   return (
     <div className="">
       <p>
-        Receiver: {message.receiverId === userId ? "You" : message.receiverId}
+        Receiver:{" "}
+        {!sender ? (
+          "You"
+        ) : (
+          <Link to={"/messages/" + otherId}>{message.receiver.username}</Link>
+        )}
       </p>
-      <p>Sender: {message.senderId === userId ? "You" : message.senderId}</p>
+      <p>
+        Sender:{" "}
+        {sender ? (
+          "You"
+        ) : (
+          <Link to={"/messages/" + otherId}>{message.sender.username}</Link>
+        )}
+      </p>
       <p>Time: {message.createdAt}</p>
       <p>Content: {message.content}</p>
     </div>
