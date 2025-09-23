@@ -22,9 +22,10 @@ export default function LoginPage() {
             credentials: "include",
           });
           const data = await res.json();
-          if (data.logout) {
-            logout();
+          if (!data.logout) {
+            console.log("Could not log out successfully on the server.");
           }
+          logout();
         } catch (err) {
           console.error(err);
         }

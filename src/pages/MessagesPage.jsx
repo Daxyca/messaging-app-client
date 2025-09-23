@@ -45,7 +45,7 @@ function MessagesContent() {
 
   return (
     <>
-      <Link to="/messages">Go back to messages</Link>
+      <Link to="/">Go back to home</Link>
       <h2 className="messages-heading">Messages</h2>
       {messageElements}
     </>

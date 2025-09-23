@@ -5,6 +5,7 @@ import LoginPage from "./pages/LoginPage.jsx";
 import LogoutPage from "./pages/LogoutPage.jsx";
 import MessagesPage from "./pages/MessagesPage.jsx";
 import ConversationPage from "./pages/ConversationPage.jsx";
+import ProfilePage from "./pages/ProfilePage.jsx";
 
 const routes = [
   {
@@ -31,6 +32,10 @@ const routes = [
   {
     path: "messages/:userId",
     element: <ConversationPage />,
+  },
+  {
+    path: "profile",
+    element: <ProfilePage />,
   },
 ];
 

@@ -20,7 +20,7 @@ export default function RegisterPage() {
           body: JSON.stringify({ username, email, password }),
         });
         const data = await res.json();
-        if (data.register === "success") {
+        if (data.register) {
           navigate("/login");
         }
       } catch (err) {

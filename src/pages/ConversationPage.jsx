@@ -39,7 +39,6 @@ function ConversationContent() {
             const { sender, receiver } = data.messages[0];
             otherUser.current =
               user.username === sender.username ? receiver : sender;
-            console.log("otherUser", otherUser);
           }
         }
       } catch (err) {
@@ -92,7 +91,6 @@ function MessageForm({ setConversation, currentUser, otherUser }) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const content = formData.get("message");
-    console.log(content);
     const submit = async () => {
       try {
         const endpoint =
@@ -114,7 +112,6 @@ function MessageForm({ setConversation, currentUser, otherUser }) {
             content,
             createdAt: dtNow,
           };
-          console.log("newMessage", newMessage);
           setConversation((prev) => [...prev, newMessage]);
         }
       } catch (err) {
