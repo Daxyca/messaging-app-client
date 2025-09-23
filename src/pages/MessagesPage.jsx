@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Page from "./Page.jsx";
 import { useAuth } from "../AuthProvider.jsx";
 import { Link } from "react-router";
+import { format } from "date-fns";
 
 export default function MessagesPage() {
   return (
@@ -72,7 +73,7 @@ function MessageContainer({ message, userId }) {
           <Link to={"/messages/" + otherId}>{message.sender.username}</Link>
         )}
       </p>
-      <p>Time: {message.createdAt}</p>
+      <p>Time: {format(new Date(message.createdAt), "LLL dd yyyy HH:mm:ss")}</p>
       <p>Content: {message.content}</p>
     </div>
   );
