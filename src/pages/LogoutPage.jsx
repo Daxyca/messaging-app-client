@@ -12,14 +12,28 @@ export default function LoginPage() {
   useEffect(() => {
     if (!user) {
       navigate("/");
+      return;
     } else {
-      logout();
+      const submit = async () => {
+        try {
+          const endpoint = import.meta.env.VITE_API_URL + "/auth/logout";
+          const res = await fetch(endpoint, {
+            method: "DELETE",
+            credentials: "include",
+          });
+          const data = await res.json();
+          if (data.logout) {
+            logout();
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      };
+      if (user) {
+        submit();
+      }
     }
-  });
-
-  if (!user) {
-    return;
-  }
+  }, []);
 
   return (
     <Page>

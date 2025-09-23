@@ -13,8 +13,9 @@ export default function Header() {
           <NavListItem href="/" name="Home" />
           {user ? (
             <>
+              <NavListItem href="/messages" name="Messages" />
               <li className="nav-item">
-                <p>{user?.username}</p>
+                <p>{user.username}</p>
               </li>
               <NavListItem href="/logout" name="Logout" />
             </>

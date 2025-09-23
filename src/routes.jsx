@@ -3,6 +3,7 @@ import ErrorPage from "./pages/ErrorPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import LogoutPage from "./pages/LogoutPage.jsx";
+import MessagesPage from "./pages/MessagesPage.jsx";
 
 const routes = [
   {
@@ -21,6 +22,10 @@ const routes = [
   {
     path: "logout",
     element: <LogoutPage />,
+  },
+  {
+    path: "messages",
+    element: <MessagesPage />,
   },
 ];
 

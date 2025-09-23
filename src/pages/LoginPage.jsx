@@ -22,7 +22,7 @@ export default function LoginPage() {
           body: JSON.stringify({ username, password }),
         });
         const data = await res.json();
-        if (data?.login === "success") {
+        if (data.login) {
           login(data.user);
           navigate("/");
         }
